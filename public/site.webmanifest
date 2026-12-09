@@ -1,7 +1,7 @@
 {
   "name": "TACEDGE",
   "short_name": "TACEDGE",
-  "description": "The field platform for ground-engineering delivery.",
+  "description": "Field capture, quality assurance and reporting for ground engineering.",
   "icons": [
     { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png" }

@@ -1,1247 +1,279 @@
 /* ============================================================
-   TacEdge design tokens — from the product design system.
-   Locked in the master brief (§8). Do not add colours.
+   TACEDGE single-page site.
+   Brand tokens from the product design system. Do not add colours.
    ============================================================ */
 
 :root {
-  /* Brand — locked, from the product design system */
-  --forest: #112411;      /* primary. Headers, primary buttons, dark sections */
-  --forest-2: #1A3219;    /* hover / secondary green */
-  --forest-line: #1B331A; /* contour linework over forest surfaces */
-  --olive: #6E7D5C;       /* working mid-tone. Secondary marks, muted accents */
-  --olive-edge: #AEB89C;  /* green hairline / selected edge */
-  --sage: #B2B594;        /* quiet surface. Labels on dark, quiet accents */
-  --sage-tint: #E6EBD9;   /* soft green fill. Chips, tinted panels */
+  --forest: #112411;
+  --sage: #B2B594;
+  --cream: #F7F5EC;
+  --ink: #242A1F;
+  --cream-line: rgba(247, 245, 236, 0.22);
 
-  /* Neutrals */
-  --cream: #F7F5EC;       /* page background — the brand paper */
-  --card: #FFFFFF;        /* card / surface */
-  --tint: #EFF1E4;        /* faint green-grey fill, quiet panels, alternating rows */
-  --stage: #DDE3D2;       /* app-frame backdrop, behind device mocks */
-
-  /* Ink */
-  --ink: #242A1F;         /* primary text */
-  --ink-60: #5B6253;      /* secondary text */
-  --ink-40: #646A5A;      /* utility text — AA (≥4.5:1) on cream, tint and sage-tint */
-
-  /* Hairlines */
-  --rule: #CBD2C9;
-  --line: #E7E2D6;
-  --line-2: #D9D3C4;
-  --cream-line: rgba(247, 245, 236, 0.16); /* hairline on forest surfaces */
-  --sage-line: rgba(178, 181, 148, 0.5);   /* icon ring on forest surfaces */
-  --olive-line: rgba(110, 125, 92, 0.28);  /* hairline on sage-tint panels */
-
-  /* Semantic status — caution / alert. Product screenshots and UI mocks ONLY.
-     Never decorative. Never a marketing accent. */
-  --ochre: #B07D2B;
-  --ochre-tint: #F5EBD4;
-  --brick: #9E3B2E;
-  --brick-tint: #F3DDD6;
-
-  /* Type — self-hosted via next/font (see app/layout.tsx) */
   --display: var(--font-display, 'Play'), system-ui, sans-serif;
   --ui: var(--font-ui, 'Be Vietnam Pro'), system-ui, -apple-system, sans-serif;
   --mono: var(--font-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, monospace;
 
-  /* Responsive type hierarchy — every heading and copy style on the
-     marketing site maps to one of these roles. */
-  --t-h1: clamp(52px, 6.3vw, 92px);       /* hero promise */
-  --t-h2: clamp(33px, 4vw, 48px);         /* section heading */
-  --t-h3: clamp(24px, 2.5vw, 34px);       /* callout heading */
-  --t-card-title: 26px;                   /* card title */
-  --t-lead: clamp(18px, 1.5vw, 21px);     /* lead copy under headings */
-  --t-body: 18px;                         /* body copy */
-  --t-card-body: 16px;                    /* copy inside cards */
-  --t-label: 13px;                        /* eyebrow / utility labels */
-  --track-label: 0.16em;                  /* utility-label tracking */
-
-  /* Scale (px) — component-level sizes */
-  --fs-2xs: 10px;
-  --fs-xs: 11px;
-  --fs-sm: 12px;
-  --fs-base: 14px;
-  --fs-md: 15px;
-  --fs-lg: 18px;
-  --fs-xl: 26px;
-  --fs-2xl: 30px;
-  --fs-3xl: 44px;
-  --fs-4xl: 48px;
-
-  /* Layout */
-  --content-max: 1200px;
-  --gutter: clamp(20px, 3.4vw, 32px);
-  --sp-section: clamp(64px, 9vw, 120px);       /* standard section rhythm */
-  --sp-section-tight: clamp(56px, 7vw, 96px);  /* compact section rhythm */
-
-  /* Shape */
-  --r-sm: 10px; --r-md: 12px; --r-lg: 14px; --r-xl: 20px; --r-2xl: 24px; --r-pill: 999px;
-  --r-card: 16px;      /* standard + compact cards */
-  --r-img: 14px;       /* content images */
-  --r-panel: 20px;     /* tinted callout panels */
-  --r-panel-lg: 24px;  /* large tinted panels (final CTA) */
-
-  /* Elevation — one soft shadow only */
-  --shadow-sm: 0 1px 2px rgba(27,33,23,.05);
-  --shadow-md: 0 2px 10px rgba(27,33,23,.06);
-  --shadow-lg: 0 8px 28px rgba(27,33,23,.10);
-  --shadow-device: 0 18px 40px rgba(0, 0, 0, 0.32); /* hero device frames */
-
-  /* Focus */
-  --focus: var(--forest);
+  /* Edge spacing: 27px on a phone, 50px on a laptop. */
+  --edge: clamp(27px, 3.5vw, 50px);
 }
-
-/* ============================================================
-   Base
-   ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+html, body {
+  margin: 0;
+  background: var(--forest);
+  color: var(--cream);
 }
 
 body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
   font-family: var(--ui);
-  font-size: var(--t-body);
-  line-height: 1.6;
-  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: .01em;
-  line-height: 1.08;
-  margin: 0;
-}
-
-p { margin: 0; }
+h1, p { margin: 0; }
 
 a { color: inherit; }
 
-img, svg { max-width: 100%; height: auto; }
-
-button { font: inherit; }
-
 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
 }
 
-/* Focus must stay visible on forest surfaces */
-.section--dark :focus-visible,
-.site-header :focus-visible,
-.site-footer :focus-visible,
-.on-dark :focus-visible, .on-dark:focus-visible {
-  outline-color: var(--cream);
+/* ============================================================
+   The screen. One viewport tall; if a very short window cannot
+   hold the content it grows and scrolls rather than clipping.
+   ============================================================ */
+
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 var(--edge);
+  overflow: hidden;
+}
+
+.screen__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--forest);
+}
+
+.screen__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 37px;
+}
+
+.masthead__logo {
+  display: block;
+  width: 137px;
+  height: auto;
+}
+
+.masthead__email {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+  opacity: 0.86;
+}
+
+.masthead__email:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Promise ---------- */
+
+.promise {
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.promise__headline {
+  font-family: var(--display);
+  font-weight: 700;
+  /* 117px at the 1440 x 900 design size; scales with the window. */
+  font-size: clamp(48px, min(8.125vw, 13svh), 140px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+
+.promise__headline span { display: block; }
+
+.promise__sub {
+  margin-top: 20px;
+  max-width: 20.5em;
+  font-size: 22px;
+  line-height: 1.41;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.promise__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 31px;
+  height: 49px;
+  padding: 0 27px;
+  border-radius: 2px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.promise__cta:hover { background: #FFFFFF; }
+
+/* ---------- Baseline ---------- */
+
+.baseline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 45px;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--cream-line);
+}
+
+.baseline__stages {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.baseline__stages span { margin-right: 1.03em; }
+.baseline__stages span:last-child { margin-right: 0; }
+
+.baseline__production {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+  opacity: 0.86;
+}
+
+/* Tablet portrait: more height than width, so let the promise lead. */
+@media (min-width: 721px) and (orientation: portrait) {
+  .promise__headline { font-size: min(13vw, 117px); }
+}
+
+/* Portrait windows: the photograph sits behind the copy, so fade its
+   lower half into forest to keep the text legible. */
+@media (orientation: portrait) {
+  .screen__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(17, 36, 17, 0) 40%,
+      rgba(17, 36, 17, 0.55) 70%,
+      rgba(17, 36, 17, 0.8) 100%
+    );
+  }
+}
+
+/* Narrower than a laptop: the base line stacks. */
+@media (max-width: 1100px) {
+  .baseline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .baseline__production { text-align: left; }
+}
+
+/* Short landscape windows: tighten the rhythm so it still fits. */
+@media (min-width: 721px) and (max-height: 560px) {
+  .screen__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(17, 36, 17, 0.75), rgba(17, 36, 17, 0) 30%);
+  }
+  .masthead__email { opacity: 1; }
+  .masthead { padding-top: 20px; }
+  .promise { padding-top: 24px; }
+  .promise__sub { margin-top: 12px; font-size: 18px; }
+  .promise__cta { margin-top: 18px; height: 44px; }
+  .baseline { margin-top: 20px; padding: 12px 0 16px; }
+  .baseline__stages { font-size: 18px; }
+}
+
+/* ============================================================
+   Phone: everything stacks full width, the photograph sits
+   behind the upper part and fades into forest.
+   ============================================================ */
+
+@media (max-width: 720px) {
+  .screen__media img { object-position: 64% 0; }
+
+  .masthead { padding-top: 38px; }
+  .masthead__logo { width: 127px; }
+
+  .promise__headline { font-size: 69.5px; line-height: 0.95; }
+
+  .promise__sub {
+    margin-top: 15px;
+    font-size: 18.5px;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+
+  .promise__cta {
+    display: flex;
+    width: 100%;
+    height: 50px;
+    margin-top: 26px;
+  }
+
+  .baseline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 20px 0 28px;
+  }
+
+  .baseline__stages { font-size: 18px; }
+  .baseline__stages span { margin-right: 0.52em; }
+
+  .baseline__production {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
+    text-align: left;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ============================================================
-   Layout
-   ============================================================ */
-
-.container {
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.section { padding-block: var(--sp-section); }
-.section--tight { padding-block: var(--sp-section-tight); }
-
-.section--tint { background: var(--tint); }
-.section--dark {
-  background: var(--forest);
-  color: var(--cream);
-  position: relative;
-  overflow: hidden;
-}
-.section--dark > .container { position: relative; z-index: 1; }
-
-/* ============================================================
-   Eyebrow → heading → sub trio
-   ============================================================ */
-
-.eyebrow {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--track-label);
-  color: var(--ink-40);
-  display: block;
-  margin-bottom: 16px;
-}
-.eyebrow--forest { color: var(--forest); }
-.section--dark .eyebrow { color: var(--sage); }
-
-.heading-xl { font-size: clamp(34px, 4.5vw, var(--fs-4xl)); }
-.heading-lg { font-size: var(--t-h2); }
-.heading-md { font-size: var(--fs-2xl); }
-.heading-sm { font-size: var(--fs-xl); }
-
-.sub {
-  color: var(--ink-60);
-  font-size: var(--t-lead);
-  line-height: 1.6;
-  margin-top: 20px;
-  max-width: 62ch;
-}
-.section--dark .sub { color: var(--sage-tint); }
-
-/* ============================================================
-   Buttons
-   ============================================================ */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 26px;
-  border-radius: var(--r-md);
-  font-family: var(--ui);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease,
-    box-shadow 140ms ease, transform 140ms ease;
-}
-
-.btn--primary {
-  background: var(--forest);
-  color: var(--cream);
-}
-.btn--primary:hover { background: var(--forest-2); }
-
-/* Primary action placed on a forest surface (header bar, dark panels) */
-.btn--primary-inverse {
-  background: var(--cream);
-  color: var(--forest);
-}
-.btn--primary-inverse:hover { background: #FFFFFF; }
-
-.btn--secondary {
-  background: var(--card);
-  border-color: var(--line-2);
-  color: var(--ink);
-}
-.btn--secondary:hover { border-color: var(--olive); }
-
-.btn--ghost {
-  background: transparent;
-  color: var(--forest-2);
-  font-weight: 600;
-  padding-inline: 12px;
-}
-
-/* Secondary action on a forest surface */
-.btn--outline-inverse {
-  background: transparent;
-  border-color: rgba(247, 245, 236, 0.38);
-  color: var(--cream);
-}
-.btn--outline-inverse:hover {
-  border-color: rgba(247, 245, 236, 0.7);
-  background: rgba(247, 245, 236, 0.07);
-}
-
-.btn:active { transform: translateY(1px); }
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.5;
-  pointer-events: none;
-}
-.btn svg { flex-shrink: 0; }
-
-/* ============================================================
-   Cards, chips
-   ============================================================ */
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 140ms ease, transform 140ms ease;
-}
-.card--hover:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--r-pill);
-  background: var(--sage-tint);
-  color: var(--forest);
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-/* ============================================================
-   Header
-   ============================================================ */
-
-.site-header {
-  background: var(--forest);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  overflow: hidden;
-  /* invisible over the forest hero, separates over light sections */
-  box-shadow: 0 2px 14px rgba(17, 36, 17, 0.18);
-}
-.site-header__inner {
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  position: relative;
-  z-index: 1;
-}
-.site-header__logo { display: inline-flex; align-items: center; }
-.site-header__logo img { height: 37px; width: auto; display: block; }
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.site-nav a:not(.btn) {
-  color: var(--cream);
-  text-decoration: none;
-  font-size: var(--fs-md);
-  font-weight: 500;
-  padding: 10px 12px;
-  border-radius: var(--r-sm);
-  opacity: .88;
-  transition: opacity 140ms ease, background-color 140ms ease;
-}
-.site-nav a:not(.btn):hover { opacity: 1; background: rgba(247,245,236,.08); }
-.site-nav a[aria-current="page"] {
-  opacity: 1;
-  text-decoration: underline;
-  text-decoration-color: var(--sage);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 7px;
-}
-
-@media (max-width: 880px) {
-  .site-header__inner { flex-wrap: wrap; padding-block: 10px; }
-  .site-nav { flex-wrap: wrap; row-gap: 4px; }
-  .site-nav a:not(.btn) { padding: 8px 10px; font-size: var(--fs-base); }
-}
-
-/* Keep anchored sections clear of the sticky header */
-#workflow { scroll-margin-top: 80px; }
-@media (max-width: 880px) {
-  #workflow { scroll-margin-top: 140px; }
-}
-
-/* ============================================================
-   Footer
-   ============================================================ */
-
-.site-footer {
-  background: var(--forest);
-  color: var(--cream);
-  position: relative;
-  overflow: hidden;
-}
-.site-footer > .container { position: relative; z-index: 1; }
-.site-footer__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px 48px;
-  padding-block: 48px 32px;
-}
-@media (max-width: 720px) {
-  .site-footer__grid { grid-template-columns: 1fr; gap: 32px; }
-}
-.site-footer__col h3 {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  font-weight: 500;
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  color: var(--sage);
-  margin-bottom: 16px;
-}
-.site-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.site-footer__col a {
-  color: var(--cream);
-  opacity: .85;
-  text-decoration: none;
-  font-size: var(--fs-md);
-}
-.site-footer__col a:hover { opacity: 1; }
-.site-footer__col p { font-size: var(--fs-md); opacity: .85; }
-.site-footer__logo img { height: 28px; width: auto; display: block; }
-.site-footer__base {
-  border-top: 1px solid var(--cream-line);
-  padding-block: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  justify-content: space-between;
-  font-size: var(--fs-base);
-  opacity: .7;
-}
-
-/* ============================================================
-   Contour motif — behind dark bars and hero panels only.
-   Never over body text.
-   ============================================================ */
-
-.contour {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-.contour path {
-  fill: none;
-  stroke: var(--forest-line);
-  stroke-width: 1.1;
-  opacity: .45;
-}
-
-/* ============================================================
-   Step indicator — Configure / Capture / Confirm & Release.
-   The product's work-phase happy path: sage → olive → forest.
-   ============================================================ */
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  position: relative;
-}
-@media (max-width: 880px) {
-  .steps { grid-template-columns: 1fr; }
-}
-
-.step-marker {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.step-marker__num {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: var(--fs-lg);
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-pill);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.step-marker__line { flex: 1; height: 1px; background: var(--rule); }
-
-.step--configure .step-marker__num {
-  background: var(--sage-tint);
-  color: var(--forest);
-  border: 1px solid var(--sage);
-}
-.step--capture .step-marker__num {
-  background: var(--tint);
-  color: var(--forest);
-  border: 1px solid var(--olive);
-}
-.step--release .step-marker__num {
-  background: var(--forest);
-  color: var(--cream);
-  border: 1px solid var(--forest);
-}
-
-.step-card { padding: 28px; height: 100%; }
-.step-card h3 { font-size: var(--fs-xl); margin-bottom: 4px; }
-.step-card .step-card__tag {
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-40);
-  display: block;
-  margin-bottom: 14px;
-}
-.step-card p { color: var(--ink-60); font-size: var(--fs-md); line-height: 1.65; }
-.step-card p + p { margin-top: 12px; }
-
-/* ============================================================
-   Prose blocks
-   ============================================================ */
-
-.prose { max-width: 62ch; }
-.prose p { color: var(--ink-60); font-size: var(--fs-lg); line-height: 1.65; }
-.prose p + p { margin-top: 18px; }
-.prose strong { color: var(--ink); font-weight: 600; }
-
-/* ============================================================
-   Device frames — real product screens in minimal hardware.
-   Graphite bezels so desktop reads as a monitor and mobile as a
-   phone; the screenshots themselves stay untouched.
-   ============================================================ */
-
-.device-monitor { min-width: 0; }
-.device-monitor__screen {
-  position: relative;
-  background: #262b25;
-  border: 1px solid var(--cream-line);
-  border-radius: 16px;
-  padding: 18px 12px 12px;
-  box-shadow: var(--shadow-device);
-}
-.device-monitor__camera {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
-  border-radius: var(--r-pill);
-  background: rgba(247, 245, 236, 0.28);
-}
-.device-monitor__screen img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 7px;
-}
-.device-monitor__neck {
-  display: block;
-  width: 9%;
-  height: 24px;
-  margin-inline: auto;
-  background: #20251f;
-}
-.device-monitor__base {
-  display: block;
-  width: 26%;
-  height: 9px;
-  margin-inline: auto;
-  border-radius: var(--r-pill);
-  background: #262b25;
-  border: 1px solid rgba(247, 245, 236, 0.12);
-  border-top: 0;
-}
-
-.device-phone {
-  position: relative;
-  background: #262b25;
-  border: 1px solid var(--cream-line);
-  border-radius: 34px;
-  padding: 16px 9px 12px;
-  box-shadow: var(--shadow-device);
-}
-.device-phone__speaker {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 34px;
-  height: 4px;
-  border-radius: var(--r-pill);
-  background: rgba(247, 245, 236, 0.22);
-}
-/* Side power button */
-.device-phone::after {
-  content: "";
-  position: absolute;
-  top: 21%;
-  right: -3px;
-  width: 3px;
-  height: 46px;
-  border-radius: 2px;
-  background: #333831;
-}
-.device-phone img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 22px;
-}
-
-/* ============================================================
-   Hero
-   ============================================================ */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-  gap: 40px;
-  align-items: center;
-  min-height: min(calc(100svh - 200px), 700px);
-}
-/* The brand promise: a large two-line statement */
-.hero__headline {
-  font-size: var(--t-h1);
-  color: var(--cream);
-  line-height: 1.05;
-  letter-spacing: 0.005em;
-}
-@media (min-width: 1081px) {
-  .hero__line { display: block; white-space: nowrap; }
-}
-/* Category descriptor beneath the promise */
-.hero__category {
-  margin-top: 24px;
-  font-weight: 600;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--sage);
-}
-.hero__actions {
-  margin-top: 36px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* Two-screen composition: QA Queue (Confirm) at the back, mobile field
-   capture (Capture) in the foreground overlapping its record list. */
-.hero__visual {
-  position: relative;
-  padding-bottom: 19%;
-  margin: 0;
-  min-width: 0;
-}
-.hero__qa {
-  width: 75%;
-  margin-left: auto;
-}
-/* Phone overlaps the QA Queue's lower-left record list, never the
-   selected record, evidence panel or approval controls. */
-.hero__phone {
-  position: absolute;
-  bottom: 0;
-  left: 6%;
-  width: 28%;
-  z-index: 2;
-}
-
-@media (max-width: 1080px) {
-  .hero { grid-template-columns: 1fr; gap: 56px; min-height: 0; }
-  .hero__visual { max-width: 680px; }
-}
-@media (max-width: 720px) {
-  /* Simplified readable stack: field capture follows the QA record */
-  .hero__visual { padding-bottom: 0; }
-  .hero__qa { width: 100%; }
-  .hero__phone {
-    position: static;
-    width: 62%;
-    max-width: 260px;
-    margin-top: 16px;
-  }
-  .hero__actions .btn { flex: 1 1 100%; }
-}
-
-/* ============================================================
-   Problem
-   ============================================================ */
-
-.problem {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: stretch;
-}
-.problem__heading { margin-top: 0; }
-@media (min-width: 1081px) {
-  .problem__hline { display: block; white-space: nowrap; }
-}
-.problem__aside {
-  border-left: 1px solid var(--olive-edge);
-  padding-left: 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-/* Icon-led problem statements, ruled apart by hairlines */
-.problem-points {
-  list-style: none;
-  margin: 26px 0 0;
-  padding: 0;
-}
-.problem-points li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-block: 15px;
-}
-.problem-points li:first-child { padding-top: 0; }
-.problem-points li + li { border-top: 1px solid var(--line); }
-.problem-points__icon {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-pill);
-  background: var(--sage-tint);
-  color: var(--forest-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.problem-points p {
-  color: var(--ink);
-  font-weight: 600;
-  font-size: var(--fs-lg);
-  line-height: 1.45;
-  max-width: 48ch;
-}
-
-/* Cost panel — shared tinted-panel treatment */
-.cost {
-  margin-top: 26px;
-  background: var(--sage-tint);
-  border: 1px solid var(--olive-line);
-  border-radius: var(--r-panel);
-  padding: 20px 22px 10px;
-}
-.cost__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  font-size: var(--fs-md);
-  font-weight: 600;
-  color: var(--ink);
-}
-.cost__icon,
-.cost__ic {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-pill);
-  border: 1.5px solid var(--olive-edge);
-  color: var(--forest-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.cost__icon svg,
-.cost__ic svg { width: 20px; height: 20px; }
-.cost__items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.cost__items li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-block: 9px;
-  border-top: 1px solid var(--olive-line);
-  font-size: var(--fs-md);
-  color: var(--ink);
-}
-.problem__callout {
-  font-size: var(--t-h3);
-  line-height: 1.22;
-  color: var(--forest);
-  max-width: 18ch;
-}
-.problem__after {
-  margin-top: 22px;
-  color: var(--ink-60);
-  font-size: var(--fs-md);
-  line-height: 1.65;
-  max-width: 42ch;
-}
-
-/* Handover process strip */
-.process {
-  list-style: none;
-  margin: 44px 0 0;
-  padding: 0;
-  display: flex;
-}
-.process li {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
-}
-.process__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-pill);
-  background: var(--sage-tint);
-  color: var(--forest-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.process__text { display: grid; gap: 3px; min-width: 0; }
-.process__text b {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--forest);
-  white-space: nowrap;
-}
-.process__text small { font-size: var(--fs-base); color: var(--ink-60); }
-.process__meta {
-  margin-top: 9px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-sm);
-  color: var(--ink-40);
-  line-height: 1.5;
-}
-.process__arrow {
-  position: absolute;
-  right: 0;
-  top: 14px;
-  transform: translateX(50%);
-  color: var(--olive);
-}
-
-@media (max-width: 880px) {
-  .problem { grid-template-columns: 1fr; gap: 40px; }
-  .problem__aside {
-    border-left: 0;
-    border-top: 1px solid var(--olive-edge);
-    padding-left: 0;
-    padding-top: 36px;
-  }
-}
-@media (max-width: 640px) {
-  .process { flex-direction: column; margin-top: 36px; }
-  .process li {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
-    column-gap: 16px;
-    row-gap: 0;
-    align-items: center;
-    justify-items: start;
-    text-align: left;
-  }
-  .process__text b { white-space: normal; }
-  .process__arrow { display: none; }
-  /* Vertical connector between stages */
-  .process li:not(:last-child)::after {
-    content: "";
-    grid-column: 1;
-    justify-self: center;
-    width: 1px;
-    height: 18px;
-    margin-block: 6px;
-    background: var(--sage);
-  }
-}
-
-/* ============================================================
-   Workflow — Configure. Capture. Confirm.
-   ============================================================ */
-
-.phases {
-  list-style: none;
-  padding: 0;
-  margin: 56px 0 0;
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 12px;
-  align-items: stretch;
-}
-.phase-track { display: contents; }
-
-.phase-handoff {
-  align-self: center;
-  color: var(--olive);
-  display: flex;
-}
-
-.phase {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow-sm);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.phase__head { display: flex; gap: 14px; align-items: center; }
-/* Bare stage glyph beside each card title — no container. Negative margin
-   offsets the artwork's internal viewBox padding so the drawn icon sits
-   flush with the card's left text edge. */
-.phase__glyph {
-  flex-shrink: 0;
-  width: 30px;
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-left: -4px;
-  color: var(--forest-2);
-}
-.phase__title { font-size: var(--t-card-title); }
-.phase__descriptor {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-60);
-  margin-top: -4px;
-}
-/* Equalise descriptor height so role pills and images align across cards */
-@media (min-width: 721px) {
-  .phase__descriptor { min-height: 3.2em; }
-}
-/* At four-across width the Confirm role wraps to two lines; reserve the
-   same slot on every card so the photos stay aligned. */
-@media (min-width: 1181px) {
-  .phase__role-slot { min-height: 46px; }
-}
-.phase__role {
-  align-self: flex-start;
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: var(--r-pill);
-  background: var(--sage-tint);
-  color: var(--forest);
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.phase__copy { color: var(--ink-60); font-size: var(--t-card-body); line-height: 1.6; }
-
-.phase__photo {
-  border-radius: var(--r-img);
-  overflow: hidden;
-  border: 1px solid var(--line);
-}
-.phase__photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 8 / 5;
-  object-fit: cover;
-}
-/* The Compound screen is a product mock, not a photograph: contain it
-   on a white ground instead of cropping the interface. */
-.phase--compound .phase__photo { background: var(--card); }
-.phase--compound .phase__photo img { object-fit: contain; }
-
-.phase__outcome {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-  font-size: var(--fs-base);
-  font-weight: 600;
-  color: var(--forest);
-  line-height: 1.55;
-}
-
-/* Tablet: two-by-two grid, stage order preserved, arrows rested */
-@media (max-width: 1180px) and (min-width: 721px) {
-  .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .phase-handoff { display: none; }
-}
-/* Mobile: stack in order with subtle downward connectors */
-@media (max-width: 720px) {
-  .phases { grid-template-columns: 1fr; gap: 8px; }
-  .phase-handoff { justify-content: center; padding-block: 8px; }
-  .phase-handoff svg { transform: rotate(90deg); }
-}
-
-/* ============================================================
-   Work types
-   ============================================================ */
-
-/* Six equal work-type cards, two across */
-.worktypes-grid {
-  list-style: none;
-  margin: 32px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.worktype-focus {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 26px 28px;
-  box-shadow: var(--shadow-md);
-}
-/* Sage chip behind each icon — the brandmark-tile shape carrying the
-   section's colour */
-.worktype__chip {
-  flex-shrink: 0;
-  width: 56px;
-  height: 56px;
-  border-radius: var(--r-md);
-  background: var(--sage-tint);
-  color: var(--forest-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.worktype-focus .worktype__icon {
-  width: 32px;
-  height: 32px;
-}
-.worktype-focus__text { flex: 1; min-width: 0; }
-.worktype-focus__text h3 { font-size: var(--fs-lg); color: var(--forest); }
-.worktype-focus__text p {
-  margin-top: 6px;
-  font-size: var(--t-card-body);
-  line-height: 1.55;
-  color: var(--ink-60);
-  max-width: 34ch;
-}
-.worktype__icon { color: var(--forest-2); }
-
-@media (max-width: 720px) {
-  .worktypes-grid { grid-template-columns: 1fr; gap: 14px; }
-}
-
-/* ============================================================
-   Origin / dark prose
-   ============================================================ */
-
-.prose--dark p { color: var(--sage-tint); }
-.prose--dark strong { color: var(--cream); }
-
-/* ============================================================
-   Demonstration CTA panel
-   ============================================================ */
-
-.cta-panel {
-  position: relative;
-  overflow: hidden;
-  background: var(--sage-tint);
-  border: 1px solid var(--olive-line);
-  border-radius: var(--r-panel-lg);
-  padding: clamp(44px, 5.5vw, 68px) 24px;
-  text-align: center;
-}
-.cta-panel > *:not(.contour):not(.cta-panel__photo) { position: relative; z-index: 1; }
-.cta-panel .contour { position: absolute; z-index: 0; }
-/* Light variant of the topographic motif */
-.cta-panel .contour path { stroke: var(--forest); opacity: 0.07; }
-/* Faint full-width field photo behind the panel's content */
-.cta-panel__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-  opacity: 0.12;
-  z-index: 0;
-}
-/* Soft cream wash over the photo so the centred copy stays legible */
-.cta-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 62% 85% at 50% 46%,
-    rgba(247, 245, 236, 0.85) 0%,
-    rgba(247, 245, 236, 0.35) 55%,
-    rgba(247, 245, 236, 0) 100%
-  );
-  /* Above the photo and contour, below the panel content (later in tree). */
-  z-index: 1;
-  pointer-events: none;
-}
-.cta-panel__support {
-  margin-top: 14px;
-  font-weight: 600;
-  color: var(--forest);
-  font-size: var(--fs-md);
-}
-
-/* ============================================================
-   Origin section — compact split with coastal image
-   ============================================================ */
-
-.origin {
-  display: grid;
-  grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.52fr);
-  gap: 44px 56px;
-  align-items: stretch;
-}
-.origin__heading { color: var(--cream); }
-@media (min-width: 1081px) {
-  .origin__hline { display: block; white-space: nowrap; }
-}
-.origin__missing {
-  margin-top: 24px;
-  border-left: 2px solid var(--sage);
-  padding-left: 20px;
-  color: var(--cream);
-  font-size: var(--fs-lg);
-  line-height: 1.55;
-  max-width: 46ch;
-}
-/* Closing mission statement — the section's final word */
-.origin__mission-block {
-  grid-column: 1 / -1;
-  margin-top: 0;
-}
-.origin__mission-label { margin: 0 0 14px; }
-.origin__mission {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.origin__mission-icon {
-  flex-shrink: 0;
-  color: var(--sage);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.origin__mission b {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: var(--t-h3);
-  line-height: 1.28;
-  color: var(--cream);
-}
-
-/* Full-width row beneath both columns */
-.origin-built {
-  grid-column: 1 / -1;
-  margin-top: 0;
-  padding-top: 28px;
-  border-top: 1px solid var(--cream-line);
-  display: flex;
-  align-items: center;
-  gap: 24px 40px;
-  flex-wrap: wrap;
-}
-.origin-built__label {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  font-weight: 500;
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  color: var(--sage);
-  max-width: 15ch;
-  line-height: 1.8;
-}
-.origin-built__row {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.origin-built__row li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 1;
-  min-width: 0;
-}
-.origin-built__icon {
-  flex-shrink: 0;
-  color: var(--sage);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.origin-built__text {
-  color: var(--cream);
-  font-weight: 600;
-  font-size: var(--fs-md);
-  max-width: 11ch;
-  line-height: 1.4;
-}
-.origin-built__arrow { color: var(--sage); flex-shrink: 0; margin-left: auto; }
-@media (max-width: 720px) {
-  .origin-built__row { flex-direction: column; align-items: flex-start; }
-  .origin-built__row li { width: 100%; }
-  .origin-built__arrow { display: none; }
-}
-/* The image spans the copy column exactly, heading top to callout
-   bottom; the caption hangs beneath, out of the row's flow. */
-.origin__media {
-  margin: 0;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-.origin__media img {
-  display: block;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--r-img);
-  border: 1px solid var(--cream-line);
-}
-.origin__media figcaption {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-base);
-  color: var(--sage);
-}
-.origin__media figcaption img {
-  position: static;
-  flex: 0 0 auto;
-  width: 16px;
-  height: auto;
-  object-fit: contain;
-  border: 0;
-  border-radius: 0;
-}
-@media (max-width: 880px) {
-  .origin { grid-template-columns: 1fr; gap: 40px; }
-  .origin__media img { height: auto; flex: 0 0 auto; }
-  .origin__media figcaption { position: static; margin-top: 14px; }
+  * { transition: none !important; }
 }

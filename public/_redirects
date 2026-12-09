@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects. Retired pages from the previous multi-page
+# site point to the single page so old links and search results still land.
+/about                /  301
+/about/               /  301
+/contact              /  301
+/contact/             /  301
+/platform             /  301
+/platform/            /  301
+/ground-engineering   /  301
+/ground-engineering/  /  301
+/privacy              /  301
+/privacy/             /  301
+/styleguide           /  301
+/styleguide/          /  301
+/index.html           /  301

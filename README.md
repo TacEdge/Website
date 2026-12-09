@@ -1,38 +1,54 @@
 # TacEdge website
 
-Five-page marketing site for TacEdge. Next.js, no backend.
+Single-screen company website for TACEDGE (tacedge.co.nz). Next.js static
+export, no backend.
 
 ## Run
 
 ```bash
 npm install
-npm run dev
+npm run dev      # local development
+npm run build    # static export to out/ (then strips the unused JS runtime)
 ```
 
 ## Where things live
 
-- `content/` — all copy, in editable files. `home.ts` is the homepage copy, locked to the approved deck. `site.ts` is nav, CTA and footer.
-- `app/globals.css` — the design tokens (colour, type, shape) from the product design system. Do not add colours.
-- `app/styleguide` — internal style reference page (not linked from the site, not indexed).
-- `public/brand/` — logo assets, SVG only.
-- `components/` — header, footer, contour motif, shared pieces.
+- `content/site.ts`: all copy, locked to the approved desktop and mobile designs.
+- `app/page.tsx`: the page. `app/layout.tsx`: fonts, SEO and social metadata.
+- `app/globals.css`: brand tokens and the responsive layout. Do not add colours.
+- `public/media/hero-anchored-slope.webp`: hero photograph (tint and left fade baked in).
+- `public/og-image.jpg`: 1200 x 630 social sharing card.
+- `public/_redirects`, `public/_headers`: Cloudflare Pages redirects and headers.
+  Retired pages (/about, /contact, /platform, /ground-engineering, /privacy,
+  /styleguide) redirect 301 to /.
+- `public/media/`, `public/product/`: files kept at their existing URLs because
+  collateral and earlier posts link to them. Not used by the page.
+- `scripts/strip-runtime.mjs`: post-build step. The page has no interactive
+  components, so the Next.js hydration runtime is removed from the exported HTML.
 
-## Rules that bind this repo
+## Deployment
 
-See the master brief (homepage refinement revision). In short: primary CTA is
-"arrange a demonstration" (secondary "see the workflow" scrolls to the spine),
-the Configure · Capture · Confirm spine only (release is the outcome of
-Confirm, never a fourth stage), no claims beyond drilling and anchoring in
-production in New Zealand and Samoa, Rock Control namable as field partner
-only, ochre/brick never decorative, NZ spelling, no em dashes.
+- **Cloudflare Pages** (project `tacedge-website`, Git integration) builds
+  `npm run build` and serves `out/`. Production branch:
+  `claude/new-session-d7yqqw`. Every other pushed branch gets a preview at
+  `https://<branch>.tacedge-website.pages.dev`.
+- **GitHub Pages** (`.github/workflows/deploy-pages.yml`) also builds the site
+  under `/Website` together with the budget demo at `/Website/budget/`.
 
-Product imagery in `public/product/` is captured from the real Geotech V2
-prototype (element screenshots at 2x, exported WebP). Third-party names in
-the prototype's worked example are replaced with generic role labels
-(Principal, Consulting engineer) before capture. Regenerate rather than
-hand-edit these images.
+## Rollback
+
+The previous multi-page site is tagged `rollback/pre-website-refresh`.
+Fastest: in Cloudflare, Workers & Pages > tacedge-website > Deployments, choose
+the last production deployment before the refresh and select *Rollback*.
+In Git: `git revert -m 1 <merge commit>` on the production branch and push.
+
+## Copy rules
+
+Primary CTA is "Arrange a demonstration". Configure, Capture, Confirm is the
+whole spine (release is the outcome of Confirm, never a fourth stage).
+NZ spelling, no em dashes, ochre and brick never decorative.
 
 ## Budget app
 
 `budget/` contains **TAC-EDGE Finance**, the private budgeting PWA (React + Vite + Supabase).
-It is a separate workspace with its own dependencies and deployment — see `budget/README.md`.
+It is a separate workspace with its own dependencies and deployment. See `budget/README.md`.
