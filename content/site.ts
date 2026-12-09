@@ -19,7 +19,7 @@ export const hero = {
 export const cta = {
   label: "Arrange a demonstration",
   href: `mailto:${site.email}?subject=${encodeURIComponent(
-    "TACEDGE demonstration request",
+    "TAC-EDGE demonstration request",
   )}`,
 };
 
