@@ -37,7 +37,8 @@ npm run build    # static export to out/ (then strips the unused JS runtime)
 
 ## Rollback
 
-The previous multi-page site is tagged `rollback/pre-website-refresh`.
+The previous multi-page site is commit `c3c58fa` on the production branch
+(Cloudflare deployment `858723b8`, https://858723b8.tacedge-website.pages.dev).
 Fastest: in Cloudflare, Workers & Pages > tacedge-website > Deployments, choose
 the last production deployment before the refresh and select *Rollback*.
 In Git: `git revert -m 1 <merge commit>` on the production branch and push.
