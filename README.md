@@ -16,7 +16,7 @@ npm run build    # static export to out/ (then strips the unused JS runtime)
 - `content/site.ts`: all copy, locked to the approved desktop and mobile designs.
 - `app/page.tsx`: the page. `app/layout.tsx`: fonts, SEO and social metadata.
 - `app/globals.css`: brand tokens and the responsive layout. Do not add colours.
-- `public/media/hero-anchored-slope.webp`: hero photograph (tint and left fade baked in).
+- `public/media/hero-anchored-slope.webp`: hero photograph (forest-tinted original). The fade over it is CSS in `globals.css`.
 - `public/og-image.jpg`: 1200 x 630 social sharing card.
 - `public/_redirects`, `public/_headers`: Cloudflare Pages redirects and headers.
   Retired pages (/about, /contact, /platform, /ground-engineering, /privacy,

@@ -14,7 +14,7 @@ export default function Home() {
         <img
           src={`${basePath}/media/hero-anchored-slope.webp`}
           alt=""
-          width={1440}
+          width={1500}
           height={900}
           fetchPriority="high"
           decoding="async"

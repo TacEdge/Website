@@ -71,7 +71,30 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 100% 50%;
+  object-position: 60% 50%;
+}
+
+/* Forest overlay, matched to the approved design: near solid behind the
+   copy on the left, opening up over the slope, darker at top and base. */
+.screen__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom,
+      rgba(17, 36, 17, 0.25) 0%,
+      rgba(17, 36, 17, 0) 16%,
+      rgba(17, 36, 17, 0) 60%,
+      rgba(17, 36, 17, 0.5) 85%,
+      rgba(17, 36, 17, 0.7) 100%),
+    linear-gradient(to right,
+      rgba(17, 36, 17, 0.93) 0%,
+      rgba(17, 36, 17, 0.88) 20%,
+      rgba(17, 36, 17, 0.72) 36%,
+      rgba(17, 36, 17, 0.42) 54%,
+      rgba(17, 36, 17, 0.17) 70%,
+      rgba(17, 36, 17, 0.05) 100%);
 }
 
 /* ---------- Masthead ---------- */
@@ -188,16 +211,13 @@ a { color: inherit; }
 /* Portrait windows: the photograph sits behind the copy, so fade its
    lower half into forest to keep the text legible. */
 @media (orientation: portrait) {
-  .screen__media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(17, 36, 17, 0) 40%,
-      rgba(17, 36, 17, 0.55) 70%,
-      rgba(17, 36, 17, 0.8) 100%
-    );
+  .screen__media::before {
+    background: linear-gradient(to bottom,
+      rgba(17, 36, 17, 0.55) 0%,
+      rgba(17, 36, 17, 0.25) 14%,
+      rgba(17, 36, 17, 0.25) 45%,
+      rgba(17, 36, 17, 0.68) 72%,
+      rgba(17, 36, 17, 0.88) 100%);
   }
 }
 
