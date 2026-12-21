@@ -37,8 +37,13 @@ export default function Home() {
 
       <main className="promise">
         <h1 className="promise__headline">
-          {hero.headlineLines.map((line) => (
-            <span key={line}>{line} </span>
+          {hero.headlineLines.map((line, i) => (
+            <span
+              key={line}
+              className={i === hero.headlineLines.length - 1 ? "promise__accent" : undefined}
+            >
+              {line}{" "}
+            </span>
           ))}
         </h1>
         <p className="promise__sub">{hero.subhead}</p>

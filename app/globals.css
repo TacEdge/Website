@@ -6,7 +6,7 @@
 :root {
   --forest: #112411;
   --sage: #B2B594;
-  --new-growth: #C9D651; /* statement colour: one use per layout (the demonstration button) */
+  --new-growth: #C9D651; /* statement colour: one use per layout ("Clarity." in the headline) */
   --cream: #F7F5EC;
   --ink: #242A1F;
   --cream-line: rgba(247, 245, 236, 0.22);
@@ -144,6 +144,7 @@ a { color: inherit; }
 }
 
 .promise__headline span { display: block; }
+.promise__headline .promise__accent { color: var(--new-growth); }
 
 .promise__sub {
   margin-top: 20px;
@@ -162,15 +163,15 @@ a { color: inherit; }
   height: 49px;
   padding: 0 27px;
   border-radius: 2px;
-  background: var(--new-growth);
-  color: var(--forest);
+  background: var(--cream);
+  color: var(--ink);
   font-size: 16.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: filter 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
-.promise__cta:hover { filter: brightness(1.08); }
+.promise__cta:hover { background: #FFFFFF; }
 
 /* ---------- Baseline ---------- */
 
