@@ -6,6 +6,7 @@
 :root {
   --forest: #112411;
   --sage: #B2B594;
+  --new-growth: #C9D651; /* statement colour: one use per layout (the demonstration button) */
   --cream: #F7F5EC;
   --ink: #242A1F;
   --cream-line: rgba(247, 245, 236, 0.22);
@@ -161,15 +162,15 @@ a { color: inherit; }
   height: 49px;
   padding: 0 27px;
   border-radius: 2px;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--new-growth);
+  color: var(--forest);
   font-size: 16.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  transition: filter 0.15s ease;
 }
 
-.promise__cta:hover { background: #FFFFFF; }
+.promise__cta:hover { filter: brightness(1.08); }
 
 /* ---------- Baseline ---------- */
 
