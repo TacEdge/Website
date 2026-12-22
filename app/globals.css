@@ -6,7 +6,7 @@
 :root {
   --forest: #112411;
   --sage: #B2B594;
-  --new-growth: #C9D651; /* statement colour: one use per layout ("Clarity." in the headline) */
+  --lime-leaf: #BCD747; /* statement colour: the brandmark and "Clarity." in the headline */
   --cream: #F7F5EC;
   --ink: #242A1F;
   --cream-line: rgba(247, 245, 236, 0.22);
@@ -144,7 +144,7 @@ a { color: inherit; }
 }
 
 .promise__headline span { display: block; }
-.promise__headline .promise__accent { color: var(--new-growth); }
+.promise__headline .promise__accent { color: var(--lime-leaf); }
 
 .promise__sub {
   margin-top: 20px;
