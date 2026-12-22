@@ -25,7 +25,7 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="masthead__logo"
-          src={`${basePath}/brand/tacedge-lockup-cream.svg`}
+          src={`${basePath}/brand/tacedge-lockup-lime-leaf.svg`}
           alt="TACEDGE"
           width={137}
           height={27}
